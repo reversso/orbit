@@ -215,6 +215,14 @@
   },
   "overrides": [
     {
+      "includes": ["apps/web/wrangler.jsonc"],
+      "json": {
+        "parser": {
+          "allowComments": true
+        }
+      }
+    },
+    {
       "includes": ["apps/web/src/app/globals.css"],
       "linter": {
         "rules": {

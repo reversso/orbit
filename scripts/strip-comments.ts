@@ -477,7 +477,14 @@ export function scan(file: string, text: string): ScanResult {
   if (ext === '.swift') return swiftComments(text);
   if (ext === '.html' || ext === '.htm') return htmlComments(text);
   if (ext === '.css') return cssComments(text);
-  if (ext === '.json' || ext === '.jsonc') return jsoncComments(text);
+  if (ext === '.json' || ext === '.jsonc') {
+    const result = jsoncComments(text);
+    if (file !== 'apps/web/wrangler.jsonc') return result;
+    const remove = result.remove.filter(
+      ({ pos, end }) => !text.slice(pos, end).startsWith('// "* * * * *" disabled because '),
+    );
+    return { remove, kept: result.remove.length - remove.length };
+  }
   if (ext === '.yml' || ext === '.yaml') return yamlComments(text);
   return tsComments(file, text);
 }

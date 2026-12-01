@@ -197,7 +197,7 @@ describe('assertBuiltFor', () => {
 
 describe('the checked-in Workers configuration', () => {
   it('gives each environment its own Worker and database', async () => {
-    const source = JSON.parse(
+    const source = Bun.JSONC.parse(
       await readFile(new URL('../../wrangler.jsonc', import.meta.url), 'utf8'),
     ) as {
       readonly env: Record<

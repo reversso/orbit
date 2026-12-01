@@ -149,7 +149,7 @@ export function deployEnvironment(environment: Environment): Record<string, stri
 
 async function readSourceConfig(root: string): Promise<SourceConfig> {
   return sourceConfigSchema.parse(
-    JSON.parse(await readFile(resolve(root, 'wrangler.jsonc'), 'utf8')),
+    Bun.JSONC.parse(await readFile(resolve(root, 'wrangler.jsonc'), 'utf8')),
   );
 }
 

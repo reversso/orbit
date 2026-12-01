@@ -9,7 +9,7 @@ const wranglerSchema = z.object({
 
 it('keeps authenticated scheduled jobs on the deployed Worker until its operator opts into placement', async () => {
   const wrangler = wranglerSchema.parse(
-    JSON.parse(await readFile(new URL('../../../wrangler.jsonc', import.meta.url), 'utf8')),
+    Bun.JSONC.parse(await readFile(new URL('../../../wrangler.jsonc', import.meta.url), 'utf8')),
   );
   expect(wrangler.services.map((service) => service.binding)).not.toContain('SELF');
 });

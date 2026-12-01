@@ -9,7 +9,7 @@ const wranglerSchema = z.object({
 
 it('serves every public file from the edge instead of through the placed Worker', async () => {
   const wrangler = wranglerSchema.parse(
-    JSON.parse(await readFile(new URL('../../../wrangler.jsonc', import.meta.url), 'utf8')),
+    Bun.JSONC.parse(await readFile(new URL('../../../wrangler.jsonc', import.meta.url), 'utf8')),
   );
   const servedAtTheEdge = new Set(
     wrangler.assets.run_worker_first

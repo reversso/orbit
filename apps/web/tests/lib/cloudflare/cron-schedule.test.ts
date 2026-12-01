@@ -15,7 +15,7 @@ const wranglerSchema = z.object({
 });
 
 async function readJsonFile(relative: string): Promise<unknown> {
-  return JSON.parse(await readFile(new URL(relative, import.meta.url), 'utf8'));
+  return Bun.JSONC.parse(await readFile(new URL(relative, import.meta.url), 'utf8'));
 }
 
 describe('the Workers cron schedule', () => {
@@ -28,10 +28,12 @@ describe('the Workers cron schedule', () => {
     });
   });
 
-  it('registers a Cron Trigger for every schedule and nothing else', async () => {
+  it('omits the minute trigger for self-hosting and keeps every hosted production trigger', async () => {
     const wrangler = wranglerSchema.parse(await readJsonFile('../../../wrangler.jsonc'));
     const schedules = Object.keys(CRON_SCHEDULE).sort();
-    expect([...wrangler.triggers.crons].sort()).toEqual(schedules);
+    expect([...wrangler.triggers.crons].sort()).toEqual(
+      schedules.filter((schedule) => schedule !== '* * * * *'),
+    );
     expect([...(wrangler.env['production']?.triggers?.crons ?? [])].sort()).toEqual(schedules);
   });
 
